@@ -28,7 +28,7 @@ class AnnouncementForm extends Component
             'title' => 'required|string',
             'image' => 'string',
             'description' => 'string',
-            'content' => 'string|max:255',
+            'content' => 'string',
             'author' => 'string',
         ]);
 

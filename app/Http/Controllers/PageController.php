@@ -24,4 +24,11 @@ class PageController extends Controller
     {
         return view('pages.create-categories');
     }
+
+    public function viewAnnouncement(Announcement $announcement)
+    {
+        return view('pages.view-announcements', [
+            'announcement' => $announcement,
+        ]);
+    }
 }

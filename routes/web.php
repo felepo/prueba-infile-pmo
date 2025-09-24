@@ -13,6 +13,7 @@ use App\Http\Controllers\PageController;
 Route::get('/', [PageController::class, 'index'])->name('home');
 Route::get('/crear-noticias', [PageController::class, 'announcements'])->name('home.announcement');
 Route::get('/crear-categorias', [PageController::class, 'categories'])->name('home.category');
+Route::get('/noticia/{announcement:id}', [PageController::class, 'viewAnnouncement'])->name('announcement');
 
 Route::view('dashboard', 'dashboard')
     ->middleware(['auth', 'verified'])
