@@ -18,4 +18,6 @@
     <!-- Author -->
     <br><br><br>
     <p>Autor: {{ $announcement->author }}</p>
+
+    <livewire:announcements-suggestion :announcement="$announcement" />
 </x-news.layouts.app>
