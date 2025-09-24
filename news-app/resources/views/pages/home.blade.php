@@ -1,5 +1,9 @@
 <x-news.layouts.app>
-    <h1>Noticias</h1>
+    <!-- Heading -->
+    <h1 class="mb-4 text-4xl font-extrabold leading-none tracking-tight text-white md:text-5xl lg:text-6xl dark:text-white">Actualidad</h1>
+    <p class="mb-6 text-lg font-normal text-white lg:text-xl sm:px-16 xl:px-48 dark:text-white">Lo más reciente en noticias.</p>
+
+    <!-- News -->
     <div class="grid grid-cols-3 gap-4">
         @foreach($announcements as $a)
             <div class="max-w-sm bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
