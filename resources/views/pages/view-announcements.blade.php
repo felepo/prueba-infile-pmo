@@ -8,7 +8,9 @@
     <!-- Title -->
     <h2 class="text-4xl font-extrabold dark:text-white pt-4 pb-4">{{ $announcement->title }}</h2>
     <!-- Description -->
-     <p class="mb-6 text-lg font-normal text-gray-500 lg:text-xl sm:px-16 xl:px-48 dark:text-gray-400">{{ $announcement->description }}</p>
+    <p class="mb-6 text-lg font-normal text-gray-500 lg:text-xl sm:px-16 xl:px-48 dark:text-gray-400">{{ $announcement->description }}</p>
+    <!-- Date -->
+    <p class="mt-4 mb-4">Publicación: {{ $announcement->created_at->isoFormat('D/M/Y') }}</p>
     <!-- Image -->
     <figure class="max-w-lg">
         <img class="h-auto max-w-full rounded-lg" src="{{ $announcement->image }}" alt="{{ $announcement->title }}">
