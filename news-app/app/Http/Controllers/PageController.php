@@ -14,4 +14,9 @@ class PageController extends Controller
             'announcements' => $announcements,
         ]);
     }
+
+    public function announcements()
+    {
+        return view('pages.create-announcements');
+    }
 }

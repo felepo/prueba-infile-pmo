@@ -9,7 +9,9 @@ use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\PageController;
 
+// Views
 Route::get('/', [PageController::class, 'index'])->name('home');
+Route::get('/crear-noticias', [PageController::class, 'announcements'])->name('home.announcement');
 
 Route::view('dashboard', 'dashboard')
     ->middleware(['auth', 'verified'])
