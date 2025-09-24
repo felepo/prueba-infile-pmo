@@ -42,11 +42,12 @@ class AnnouncementForm extends Component
         ]);
 
         $this->reset(
-            'content',
+            'title',
             'image',
             'description',
             'content',
-            'author'
+            'author',
+            'category_id'
         );
 
         $this->goHome();
