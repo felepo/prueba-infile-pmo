@@ -19,4 +19,9 @@ class PageController extends Controller
     {
         return view('pages.create-announcements');
     }
+
+    public function categories()
+    {
+        return view('pages.create-categories');
+    }
 }
