@@ -8,6 +8,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\Auth\GoogleController;
 
 // Views
 Route::middleware(['auth'])->group(function () {
@@ -41,6 +42,10 @@ Route::post('categorias', [CategoryController::class, 'store'])->name('categorie
 Route::get('categorias/{category:id}', [CategoryController::class, 'show'])->name('categories.show');
 Route::put('categorias/{category:id}', [CategoryController::class, 'update'])->name('categories.update');
 Route::delete('categorias/{category:id}', [CategoryController::class, 'destroy'])->name('categories.destroy');
+
+// Google authentication routes
+Route::get('auth/google', [GoogleController::class, 'redirectToGoogle'])->name('google.login');
+Route::get('auth/google/callback', [GoogleController::class, 'handleGoogleCallback'])->name('google.login');
 
 Route::middleware(['auth'])->group(function () {
     Route::redirect('settings', 'settings/profile');
