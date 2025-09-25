@@ -8,7 +8,7 @@ class PageController extends Controller
 {
     public function index()
     {
-        $announcements = Announcement::all();
+        $announcements = Announcement::orderBy('created_at', 'desc')->get();
 
         return view('pages.home', [
             'announcements' => $announcements,
