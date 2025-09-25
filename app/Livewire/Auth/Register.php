@@ -64,4 +64,30 @@ class Register extends Component
 
         $this->redirect(route('home', absolute: false), navigate: false);
     }
+
+    public function generatePassword()
+    {
+        $length = 16;
+
+        // Defining the characters pools
+        $uppers = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        $lowers = 'abcdefghijklmnopqrstuvwxyz';
+        $numbers = '0123456789';
+        $specials = '!@#$%^&*()_+-=[]{}|;:,.<>?';
+        $pool = $uppers . $lowers . $numbers . $specials;
+
+        // Ensure to use at least one character of each pool
+        $temporaryPassword = $uppers[random_int(0, strlen($uppers)-1)]
+                            . $lowers[random_int(0, strlen($lowers)-1)]
+                            . $numbers[random_int(0, strlen($numbers)-1)]
+                            . $specials[random_int(0, strlen($specials)-1)];
+
+        // Fill the other characters with more random characters from the general pool
+        for ($i = strlen($temporaryPassword); $i < $length; $i++ ) {
+            $temporaryPassword .= $pool[random_int(0, strlen($pool)-1)];
+        }
+
+        // Mix the password generated and asign it to the password attribute and the confirmation
+        $this->password = $this->password_confirmation = str_shuffle($temporaryPassword);
+    }
 }
