@@ -50,9 +50,20 @@
             </div>
         </div>
 
-        <!-- Logout Link -->
+        <!-- Logout Button -->
         <li>
-            <a href="#" class="block py-2 px-3 text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent">Logout</a>
+            <span class="text-sm font-semibold text-indigo-700">Bienvenido, {{ auth()->user()->name }}</span>
+        </li>
+        <li>
+            <form action="{{ route('logout') }}" method="POST">
+                @csrf
+                <button
+                    type="submit"
+                    class="block py-2 px-3 text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent cursor-pointer"
+                >
+                    Log out
+                </button>
+            </form>
         </li>
       </ul>
     </div>
