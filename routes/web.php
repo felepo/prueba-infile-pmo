@@ -11,7 +11,7 @@ use App\Http\Controllers\PageController;
 use App\Http\Controllers\Auth\GoogleController;
 
 // Views
-Route::middleware(['auth'])->group(function () {
+Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/', [PageController::class, 'index'])->name('home');
     Route::get('/crear-noticias', [PageController::class, 'announcements'])->name('home.announcement');
     Route::get('/crear-categorias', [PageController::class, 'categories'])->name('home.category');
